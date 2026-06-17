@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Anatomy Learning System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+transition:0.3s;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+max-width:500px;
+display:block;
+margin:auto;
+border-radius:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.systems{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.system{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.system:hover{
+transform:translateY(-5px);
+}
+
+.system h3{
+color:#0d6efd;
+margin-bottom:10px;
+}
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .card,
+.dark .system{
+background:#222;
+color:white;
+}
+
+.dark input{
+background:#333;
+color:white;
+border:1px solid #555;
+}
+
+footer{
+background:#0d6efd;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:20px;
+}
+
+#result,
+#bmiResult{
+margin-top:15px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Human Anatomy Learning System</h1>
+<p>Explore Human Body Systems and Organs</p>
+
+<button onclick="darkMode()">
+🌙 Dark Mode
+</button>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Search Body System</h2>
+
+<input type="text"
+id="search"
+placeholder="Search system..."
+onkeyup="searchSystem()">
+</div>
+
+<div class="card">
+<h2>Human Body Diagram</h2>
+
+<img src="Downloads/Human Body Diagram.jpg" alt="Human Body Diagram">
+
+<p style="margin-top:15px;">
+The human body consists of multiple systems that work together to maintain life.
+</p>
+</div>
+
+<div class="card">
+<h2>Human Body Facts</h2>
+<img src="Downloads/Human Body Facts.jpg" alt="Human Body Facts">
+<img src="Downloads/Human Body Fact.jpg" alt="Human Body Facts">
+<img src="Downloads/Human Body Fac.jpg" alt="Human Body Facts">
+<img src="Downloads/Human Body Fa.jpg" alt="Human Body Facts">
+
+<ul>
+<li>206 Bones</li>
+<li>639 Muscles</li>
+<li>78 Organs</li>
+<li>100,000 km Blood Vessels</li>
+<li>86 Billion Brain Neurons</li>
+</ul>
+</div>
+
+<h2 style="margin-bottom:15px;">Body Systems</h2>
+
+<div class="systems" id="systems">
+
+<div class="system">
+<img src="Downloads/Skeletal System.jpg" alt="Muscular System">
+<h3>Skeletal System</h3>
+<p>Provides support and protection using 206 bones.</p>
+</div>
+
+<div class="system">
+    <img src="Downloads/Muscular System.jpg" alt="Muscular System">
+    <h3>Muscular System</h3>
+    <p>Allows movement and body posture.</p>
+</div>
+<div class="system">
+<img src="Downloads/ALL.jpg" alt="Nervous System">
+<h3>Nervous System</h3>
+<p>Controls communication throughout the body.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Digestive System.jpg" alt="Muscular System">
+<h3>Digestive System</h3>
+<p>Breaks down food and absorbs nutrients.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Respiratory System.jpg" alt="Muscular System">
+<h3>Respiratory System</h3>
+<p>Responsible for breathing and oxygen exchange.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Circulatory System.jpg" alt="Muscular System">
+<h3>Circulatory System</h3>
+<p>Moves blood, nutrients and oxygen.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Endocrine System.jpg" alt="Muscular System">
+<h3>Endocrine System</h3>
+<p>Produces hormones for body regulation.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Reproductive System.jpg" alt="Muscular System">
+<h3>Reproductive System</h3>
+<p>Supports human reproduction.</p>
+</div>
+
+</div>
+
+<br>
+
+<h2 style="margin-bottom:15px;">Major Organs</h2>
+
+<div class="systems">
+
+<div class="system">
+<img src="Downloads/Brain.jpg" alt="Muscular System">
+<img src="Downloads/Brai.jpg" alt="Muscular System">
+<h3>Brain</h3>
+<p>Controls thoughts, memory and movement.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Heart.jpg" alt="Muscular System">
+<img src="Downloads/Hear.jpg" alt="Muscular System">
+<h3>Heart</h3>
+<p>Pumps blood throughout the body.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Lungs.jpg" alt="Lungs">
+<img src="Downloads/Lun.jpg" alt="Lungs">
+<h3>Lungs</h3>
+<p>Help the body breathe.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Liver.jpg" alt="Muscular System">
+<img src="Downloads/Liv.jpg" alt="Muscular System">
+<h3>Liver</h3>
+<p>Filters toxins and processes nutrients.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Kidneys.jpg" alt="Muscular System">
+<img src="Downloads/Kidn.jpg" alt="Muscular System">
+<img src="Downloads/Kid.jpg" alt="Muscular System">
+<h3>Kidneys</h3>
+<p>Remove waste from blood.</p>
+</div>
+
+<div class="system">
+<img src="Downloads/Stomach.jpg" alt="Muscular System">
+<img src="Downloads/Stoma.jpg" alt="Muscular System">
+<img src="Downloads/Stomac.jpg" alt="Muscular System">
+<h3>Stomach</h3>
+<p>Digests food.</p>
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+<h2>BMI Calculator</h2>
+
+<input type="number"
+id="weight"
+placeholder="Weight (kg)">
+
+<input type="number"
+id="height"
+placeholder="Height (meters)">
+
+<button onclick="calculateBMI()">
+Calculate BMI
+</button>
+
+<div id="bmiResult"></div>
+</div>
+
+<div class="card">
+<h2>Anatomy Quiz</h2>
+
+<p>Which organ pumps blood throughout the body?</p>
+
+<button onclick="checkAnswer('heart')">Heart</button>
+
+<button onclick="checkAnswer('brain')">Brain</button>
+
+<button onclick="checkAnswer('lungs')">Lungs</button>
+
+<div id="result"></div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Human Anatomy Learning System</p>
+</footer>
+
+<script>
+
+function darkMode(){
+document.body.classList.toggle("dark");
+}
+
+function searchSystem(){
+
+let input =
+document.getElementById("search")
+.value.toLowerCase();
+
+let systems =
+document.querySelectorAll(".system");
+
+systems.forEach(system=>{
+
+let text =
+system.innerText.toLowerCase();
+
+if(text.includes(input)){
+system.style.display="block";
+}else{
+system.style.display="none";
+}
+
+});
+}
+
+function calculateBMI(){
+
+let weight =
+parseFloat(document.getElementById("weight").value);
+
+let height =
+parseFloat(document.getElementById("height").value);
+
+if(!weight || !height){
+document.getElementById("bmiResult")
+.innerHTML="Please enter valid values.";
+return;
+}
+
+let bmi =
+(weight/(height*height)).toFixed(2);
+
+document.getElementById("bmiResult")
+.innerHTML="Your BMI is: " + bmi;
+}
+
+function checkAnswer(answer){
+
+if(answer==="heart"){
+document.getElementById("result")
+.innerHTML="✅ Correct! Heart pumps blood.";
+}else{
+document.getElementById("result")
+.innerHTML="❌ Wrong Answer.";
+}
+
+}
+</script>
+
+</body>
+</html>
